@@ -26,7 +26,7 @@ export const CHART_MAX = PATTERNS.length - 1;
 
 // 谱面等级：难度基础 + 关卡进度 + Boss 战加成
 export function chartLevel(diffChart, levelIdx, ctx) {
-  let lv = diffChart + (levelIdx >= 7 ? 2 : levelIdx >= 3 ? 1 : 0);
+  let lv = diffChart + (levelIdx >= 4 ? 2 : levelIdx >= 2 ? 1 : 0);
   if (ctx === 'mini') lv += 1;
   if (ctx === 'boss') lv += 1;
   if (ctx === 'enraged') lv += 2;
@@ -57,6 +57,20 @@ export function comboTier(streak, maxTier) {
 }
 // resBonus（麦克风、监听音箱等）：每档额外 +x
 export function comboMult(tier, resBonus = 0) { return COMBO_TIERS[tier].mult + tier * resBonus; }
+
+// ---------------- 连击里程碑 ----------------
+// 连续踩中到 n 时放一次全屏演出 + 冲击波（R 半径，dmg 基础伤害，skill 技能充能，clear 清掉敌弹）。
+// 100 以后每 50 连击再放一次最高级。受伤掉档后重新爬回来不会重复触发，断连清零后才重新算。
+export const HYPE = [
+  { n: 10, R: 6, dmg: 20, skill: 10 },
+  { n: 30, R: 9, dmg: 45, skill: 20 },
+  { n: 50, R: 13, dmg: 80, skill: 35, clear: true },
+  { n: 100, R: 22, dmg: 160, skill: 100, clear: true },
+];
+export function hypeLevel(streak) {
+  if (streak > 100) return streak % 50 === 0 ? 3 : -1;
+  return HYPE.findIndex((h) => h.n === streak);
+}
 
 // ---------------- 谱面 ----------------
 // 音符用歌曲时间（秒）定位，和 music.songTime() 对齐。

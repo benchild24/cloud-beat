@@ -1,0 +1,69 @@
+/* 连击里程碑演出。只动 transform / opacity，手机上也不卡；中间留空，不挡角色。 */
+.hype-aura, .hype-stage { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.hype-aura { opacity:0; --c:#7df0ff; box-shadow:inset 0 0 9vmin 1vmin var(--c); }
+.hype-aura:not([data-heat]), .hype-aura[data-heat="0"] { visibility:hidden; }
+.hype-aura[data-heat="2"] { --c:#ffa030; box-shadow:inset 0 0 12vmin 1.6vmin var(--c); }
+.hype-aura[data-heat="3"] { --c:#ff4f9d; box-shadow:inset 0 0 15vmin 2.2vmin var(--c); }
+.hype-aura[data-heat="4"] { box-shadow:inset 0 9vmin 13vmin -5vmin #ffd84d, inset 0 -9vmin 13vmin -5vmin #b06bff, inset 10vmin 0 13vmin -5vmin #49e4ff, inset -10vmin 0 13vmin -5vmin #ff5fa8; }
+
+.hype-stage { --c:#7df0ff; --d:1s; --s:1; }
+.hype-stage.lv1 { --c:#ffb03b; --d:1.25s; --s:1.2; }
+.hype-stage.lv2 { --c:#ff5fa8; --d:1.6s; --s:1.4; }
+.hype-stage.lv3 { --c:#ffd84d; --d:2.3s; --s:1.75; }
+
+.hype-text {
+  position:absolute; left:76%; top:24%; display:grid; justify-items:center; line-height:1.05; white-space:nowrap;
+  color:#fff; text-shadow:0 .05em 0 #17223f, 0 0 .35em var(--c), 0 0 .12em #17223f;
+  animation:hype-pop var(--d) both; font-weight:900;
+}
+.hype-text strong { font-size:calc(clamp(26px,5.4vmin,52px)*var(--s)); color:var(--c); font-style:italic; letter-spacing:.01em; }
+.hype-text strong b { font-size:1.5em; margin-right:.08em; }
+.hype-text em { font-size:calc(clamp(17px,3.5vmin,34px)*var(--s)); font-style:normal; letter-spacing:.1em; margin-top:.08em; }
+.hype-text small { font-size:clamp(13px,2.3vmin,21px); font-weight:700; margin-top:.5em; opacity:.96; }
+.lv3 .hype-text strong {
+  background:linear-gradient(90deg,#ffe35c,#ff8ac6,#9cc4ff,#8bffe0,#ffe35c) 0/200% 100%; -webkit-background-clip:text; background-clip:text;
+  color:transparent; text-shadow:none; filter:drop-shadow(0 3px 0 #17223f) drop-shadow(0 0 12px #ffd84d);
+  animation:hype-rainbow 1s linear infinite;
+}
+
+/* 放射速度线：中间掏空 */
+.hype-lines {
+  position:absolute; left:50%; top:50%; width:150vmax; height:150vmax; margin:-75vmax 0 0 -75vmax; opacity:0;
+  background:repeating-conic-gradient(var(--c) 0 .7deg, transparent .9deg 5deg, #fff 5.2deg 5.5deg, transparent 5.8deg 11deg);
+  -webkit-mask:radial-gradient(circle, transparent 24%, #000 52%); mask:radial-gradient(circle, transparent 24%, #000 52%);
+  animation:hype-lines var(--d) ease-out both;
+}
+.lv0 .hype-lines { display:none; }
+
+/* 一次柔和的闪光，不做频闪 */
+.hype-flash { position:absolute; inset:0; background:radial-gradient(circle, transparent 12%, var(--c)); opacity:0; animation:hype-flash .5s ease-out both; }
+.lv0 .hype-flash { display:none; }
+
+/* 50 / 100 连击：角色特写横切 */
+.hype-band {
+  position:absolute; left:-5%; right:-5%; top:22%; height:calc(17vmin*var(--s)); transform-origin:50% 50%;
+  background:linear-gradient(90deg, transparent, #17223fe0 10%, #17223fc0 28%, #17223f1c 40%, #17223f1c 58%, #17223fc0 68%, #17223fd0 88%, transparent);
+  border-block:3px solid var(--c); animation:hype-band var(--d) both;
+}
+.hype-band canvas { position:absolute; left:19%; bottom:0; height:135%; width:auto; filter:drop-shadow(0 0 10px var(--c)); animation:hype-face var(--d) both; }
+@media (max-height:480px) { .hype-text { top:30%; } .hype-band { top:30%; } }
+@media (max-width:600px) { .hype-text { left:50%; top:17%; } .hype-band { top:16%; } }
+
+.hype-stage > i { position:absolute; left:50%; top:36%; font-style:normal; line-height:1; text-shadow:0 2px 4px #17223f99; will-change:transform; }
+
+.still .hype-lines, .still .hype-flash { display:none; }
+.still .hype-text, .still .hype-text strong, .still .hype-band, .still .hype-band canvas { animation:none; }
+.still .hype-text { transform:translateX(-50%); }
+
+@keyframes hype-pop {
+  0% { transform:translateX(-50%) scale(2.3) rotate(-5deg); opacity:0; }
+  11% { transform:translateX(-50%) scale(.9) rotate(1.5deg); opacity:1; }
+  19% { transform:translateX(-50%) scale(1.06); }
+  26%, 78% { transform:translateX(-50%) scale(1); opacity:1; }
+  100% { transform:translateX(-50%) translateY(-24px) scale(1.07); opacity:0; }
+}
+@keyframes hype-lines { 0% { opacity:0; transform:scale(1.35); } 12% { opacity:.6; } 60% { opacity:.3; } 100% { opacity:0; transform:scale(.95) rotate(4deg); } }
+@keyframes hype-flash { 0% { opacity:.55; } 100% { opacity:0; } }
+@keyframes hype-band { 0% { transform:skewY(-3deg) scaleY(0); } 10%, 82% { transform:skewY(-3deg) scaleY(1); opacity:1; } 100% { transform:skewY(-3deg) scaleY(0); opacity:0; } }
+@keyframes hype-face { 0% { transform:translateX(-60vw); } 16% { transform:translateX(2vw); } 82% { transform:translateX(4vw); } 100% { transform:translateX(40vw); } }
+@keyframes hype-rainbow { to { background-position:200% 0; } }

@@ -421,7 +421,7 @@ async function studio(){
     await p.evaluate(([id,i])=>{
       const {startRun,game:g}=window.__game;
       startRun(id,'normal');
-      if (i) { g.run.levelIdx=[0,3,6,9][i];g.startLevel(); }
+      if (i) { g.run.levelIdx=[0,2,4,5][i];g.startLevel(); }
     },[id,i]);
     await p.waitForFunction(id=>{const {game:g,world:w}=window.__game;return g.state==='combat'&&w.hero.rig.id===id&&w.hero.rig.loaded;},id);
     await p.waitForTimeout(2750);

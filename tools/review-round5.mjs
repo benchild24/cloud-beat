@@ -179,7 +179,7 @@ async function statusReview(){
   const p=await open('nightmare','whale');
   await p.evaluate(()=>{
     const {game:g}=window.__game;
-    g.run.levelIdx=7;
+    g.run.levelIdx=4;
     g.resetField();g.startLevel();
   });
   await p.waitForFunction(()=>window.__game.game.state==='combat');

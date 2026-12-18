@@ -108,7 +108,7 @@ game.onDefeat = () => setTimeout(() => finish(false), 1200);
 function finish(win) {
   const r = game.run;
   if (game.state === 'combat' || game.state === 'arming' || game.state === 'clear') game.state = 'over'; // 放弃或结束后不再更新战斗、不再计拍
-  const seeds = r.levelsCleared * 2 + (win ? 20 : 0) + Math.floor(r.kills / 120);
+  const seeds = r.levelsCleared * 3 + (win ? 20 : 0) + Math.floor(r.kills / 120);
   const d = save.data;
   d.seeds += seeds; d.runs++; d.bestWave = Math.max(d.bestWave, r.levelsCleared); if (win) d.wins++;
   d.diffWins ||= {}; if (win) d.diffWins[r.diff] = (d.diffWins[r.diff] || 0) + 1;

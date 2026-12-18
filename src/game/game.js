@@ -7,7 +7,7 @@ import { computeLoadout, newItem, mergeTriples } from './backpack.js';
 import { rollItem, rollConsumable, setEarlyPool } from './loot.js';
 import { CHAR_AFFINITY } from './affinity.js';
 import { DIFF, applyDifficulty, rollBossAffixes, BOSS_AFFIXES, EXTRA_MODS } from './difficulty.js';
-import { Chart, chartLevel, comboTier, comboMult, COMBO_TIERS } from './rhythm.js';
+import { Chart, chartLevel, comboTier, comboMult, COMBO_TIERS, HYPE, hypeLevel } from './rhythm.js';
 import { FX } from '../render/atlas.js';
 import { ARENA_R } from '../render/world.js';
 
@@ -132,11 +132,11 @@ export class Game {
     }
     void totW;
     this.coinPerUnit = ECON.normalBudget(this.levelNo) * this.diff.coins / Math.max(1, units);
-    this.chart.reset(); r.streak = 0; r.resonance = 0;
+    this.chart.reset(); r.streak = 0; r.resonance = 0; r.hype = 0;
     this.world.setArea?.(L.area); // 场景切换：美术那边实现 world.setArea
     this.music.setMode('normal');
     this.music.setIntensity(1);
-    this.hud.banner(`第 ${this.levelNo} 关`, AREAS[L.area] + (this.levelNo >= 8 ? ' · 危险' : ''));
+    this.hud.banner(`第 ${this.levelNo} 关`, AREAS[L.area] + (this.levelNo >= 5 ? ' · 危险' : ''));
   }
 
   endLevel() {
@@ -435,7 +435,7 @@ export class Game {
     e.affixes = list;
     for (const a of list) {
       switch (a) {
-        case 'armored': e.armor = e.armor * 1.5 + 2 + this.run.levelIdx * 0.6; break;
+        case 'armored': e.armor = e.armor * 1.5 + 2 + this.run.levelIdx; break;
         case 'regen': e.regenPct = 0.015; break;
         case 'shield': e.shieldEvery = 6; e.shieldHp = 0; break;
         case 'overclock': e.shotDmg = Math.round(e.shotDmg * 1.2); e.bulletSpd = 1.25; e.spdMul = (e.spdMul || 1) * 1.25; break;
@@ -909,10 +909,10 @@ export class Game {
       } else {
         this.coinDrop(e.x, e.z, ECON.bossCoins(L));
         // v0.6：装备只从每关最后的大 Boss 掉一件（品阶偏高）
-        this.dropItem(e.x, e.z, rollItem(r.levelIdx + 2, luck, { minTier: Math.min(3, Math.floor(r.levelIdx / 3)), owned: [...this.bag.items, ...this.stash.items], charId: this.charId }));
+        this.dropItem(e.x, e.z, rollItem(r.levelIdx + 2, luck, { minTier: Math.min(3, Math.floor(r.levelIdx / 2)), owned: [...this.bag.items, ...this.stash.items], charId: this.charId }));
         this.dropItem(e.x, e.z + 0.8, newItem(rollConsumable(['medkit', 'chest', 'goldchest'])));
         this.boss = null; this.hud.setBoss(null);
-        this.run.restore = Math.min(1, 0.4 + 0.06 * r.levelsCleared + 0.15);
+        this.run.restore = Math.min(1, 0.4 + 0.1 * r.levelsCleared + 0.15);
         // 留一点时间看掉落，然后自动收下过关
         setTimeout(() => { if (this.state === 'combat') this.endLevel(); }, 1600);
       }
@@ -1021,7 +1021,7 @@ export class Game {
     p.hp -= d; p.inv = 0.9; p.hurtT = 0.45;
     this.hitstop = Math.max(this.hitstop, 0.07);
     // 受伤：踩拍连击掉一档
-    if (r.resonance > 0) { r.streak = COMBO_TIERS[r.resonance - 1].n; r.resonance = comboTier(r.streak, this.stats.resMax); } else r.streak = 0;
+    if (r.resonance > 0) { r.streak = COMBO_TIERS[r.resonance - 1].n; r.resonance = comboTier(r.streak, this.stats.resMax); } else { r.streak = 0; r.hype = 0; }
     r.combo = 0;
     this.world.shake = 0.45;
     this.music.sfx('hurt');
@@ -1119,6 +1119,7 @@ export class Game {
       this.hud.floatText(this.world, this.player.x, 3.3, this.player.z, `连击 ${r.streak} · 伤害 ×${comboMult(tier, this.stats.resBonus).toFixed(2)}`, 'combo');
       this.music.sfx('synergy');
     }
+    this.hypeHit();
     if (j === 'perfect') this.perfectHit(type === 'a' ? '重音!' : '完美!', type);
     else { this.hud.floatText(this.world, this.player.x, 2.8, this.player.z, '不错', 'good'); this.hud.pulseRhythm('good'); }
     return j;
@@ -1128,8 +1129,24 @@ export class Game {
     const r = this.run;
     if (r.streak >= 8) this.hud.floatText(this.world, this.player.x, 3.1, this.player.z, `连击中断（${r.streak}）`, 'hurt');
     else if (label) this.hud.floatText(this.world, this.player.x, 2.8, this.player.z, label, 'good');
-    r.streak = 0; r.resonance = 0;
+    r.streak = 0; r.resonance = 0; r.hype = 0;
     this.hud.pulseRhythm('miss');
+  }
+  // 连击里程碑：全屏演出 + 冲击波 + 技能充能
+  hypeHit() {
+    const r = this.run; const lv = hypeLevel(r.streak);
+    if (lv < 0 || r.streak <= r.hype) return;
+    r.hype = r.streak;
+    const h = HYPE[lv]; const p = this.player;
+    const dmg = h.dmg * this.level.hp ** 0.6 * (1 + this.stats.perfectDmg);
+    const cols = [[0.5, 0.95, 1], [1, 0.7, 0.25], [1, 0.4, 0.7], [1, 0.88, 0.35]];
+    for (let i = 0; i <= lv; i++) // 一层伤害，其余是跟在后面的余波
+      this.rings.push({ x: p.x, z: p.z, r: 0, R: h.R * (1 - i * 0.16), t: -i * 0.11, dur: 0.45, dmg: i ? 0 : dmg, w: null, hit: i ? new Set(this.enemies) : new Set(), col: cols[(lv + i) % 4], knock: i ? 0 : 8 + lv * 3, clear: !!h.clear });
+    r.skill = Math.min(100, r.skill + h.skill);
+    this.world.shake = Math.max(this.world.shake, 0.2 + 0.2 * lv);
+    if (lv) this.hitStop(0.03 + 0.03 * lv);
+    this.music.sfx('hype', { tier: lv });
+    this.hud.hype.burst(lv, r.streak, this.charId);
   }
 
   perfectHit(label, type = 't') {
@@ -1280,7 +1297,7 @@ export class Game {
     r.comboT -= dt; if (r.comboT <= 0) r.combo = 0;
     r.skill = Math.min(100, r.skill + dt * 4 * (1 + this.stats.skillRate + (this.has('m_pro') ? 0.3 : 0)));
     // 世界复苏：随关卡推进
-    const target = 0.3 + 0.06 * r.levelsCleared + (this.state === 'combat' ? 0.1 * Math.min(1, this.levelBar / LEVEL_BARS) : 0);
+    const target = 0.3 + 0.1 * r.levelsCleared + (this.state === 'combat' ? 0.1 * Math.min(1, this.levelBar / LEVEL_BARS) : 0);
     r.restore += (Math.min(1, target) - r.restore) * Math.min(1, dt * 0.5);
   }
 
@@ -1478,7 +1495,7 @@ export class Game {
           if (r.dmg > 0) this.damage(e, r.dmg, r.w, ux * r.knock, uz * r.knock);
         }
       }
-      for (const b of this.ebullets) if (r.big && Math.hypot(b.x - r.x, b.z - r.z) < r.r) b.life = 0;
+      for (const b of this.ebullets) if ((r.big || r.clear) && Math.hypot(b.x - r.x, b.z - r.z) < r.r) b.life = 0;
     }
     this.rings = this.rings.filter((r) => r.t < r.dur + 0.25);
     for (const s of this.strikes) {

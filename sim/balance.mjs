@@ -120,7 +120,7 @@ function levelNeeds(L, diff) {
   const aff = rollBossAffixes(diff, false, L);
   const v = 1 + (Math.random() * 2 - 1) * lv.diff.hpVar;
   let boss = BOSSES[lv.boss].hp * lv.hp * (lv.finalBoss || 1) * v * (aff.includes('huge') ? 1.35 : 1);
-  let armBoss = lv.armor * 1.25; if (aff.includes('armored')) armBoss = armBoss * 1.5 + 2 + L * 0.6;
+  let armBoss = lv.armor * 1.25; if (aff.includes('armored')) armBoss = armBoss * 1.5 + 2 + L;
   const bossRegen = (aff.includes('regen') ? 0.015 : 0) + (aff.includes('shield') ? 0.025 : 0); // 每小节额外要打的血量比例
   const minis = lv.minis.map((m) => MINIBOSSES[m].hp * lv.hp);
   return { crowdHpPerBar, boss, bossRegen, armBoss, armCrowd: lv.armor * armK / Math.max(1, hp), minis, dmg: lv.dmg, aff, chartN: chartLevel(lv.diff.chart, L, 'normal'), chartB: chartLevel(lv.diff.chart, L, 'boss') };
@@ -141,9 +141,9 @@ function valueOf(g, it) {
     if (e.from === it.id && all.some((x) => x.id === e.with)) s += 6;
   }
   if (d.evolved) s += 20;
-  // 第 5 关起重视能处理护甲的东西
+  // 第 3 关起重视能处理护甲的东西
   const eff = { ...(d.stats || {}), ...(d.adj || {}), ...(d.w || {}), ...(d.p || {}) };
-  if (g.lvl >= 4 && (eff.burn || eff.armorPen)) s += 3 + g.lvl * 0.6;
+  if (g.lvl >= 2 && (eff.burn || eff.armorPen)) s += 3 + g.lvl;
   return s;
 }
 const slotsOfItem = (x) => { const d = ITEMS[x.id]; if (d.kind === 'weapon') return Math.min(3, (d.slots || 0) + [0, 1, 1, 2][x.tier]); if (d.kind === 'acc') return [0, 1, 1, 2][d.tier]; return 0; };
@@ -243,7 +243,7 @@ function run(char, diff) {
     const coins = (ECON.normalBudget(L + 1) * DIFF[diff].coins + 2 * ECON.miniCoins(L + 1) + ECON.bossCoins(L + 1)) * (char === 'whale' ? 1.25 : 1) * (1 + pw.st.coinPct);
     g.shards += Math.round(coins);
     // 只有大 Boss 掉一件装备
-    gain(g, rollItem(L + 2, g.luck, { minTier: Math.min(3, Math.floor(L / 3)), owned: [...g.bag.items, ...g.stash.items], charId: char }));
+    gain(g, rollItem(L + 2, g.luck, { minTier: Math.min(3, Math.floor(L / 2)), owned: [...g.bag.items, ...g.stash.items], charId: char }));
     let interest = 0;
     if (char === 'whale') interest += Math.min(8, Math.floor(g.shards / 10));
     if (pw.st.interest) interest += Math.min(Math.round(pw.st.interest), Math.floor(g.shards / 10));
@@ -254,7 +254,7 @@ function run(char, diff) {
     while (g.xp >= xpNeed(g.plv)) {
       g.xp -= xpNeed(g.plv); g.plv++;
       const ups = rollUpgrades(L + 1, g.bonus.luck || 0);
-      const wantHp = computeLoadout(g.bag, CHARACTERS[g.char], g.char, {}, g.bonus).stats.maxHp < 30 + 8 * L;
+      const wantHp = computeLoadout(g.bag, CHARACTERS[g.char], g.char, {}, g.bonus).stats.maxHp < 30 + 14 * L;
       const pref = wantHp ? ['hp', 'armor', 'regen', 'dmg', 'crit2', 'crit'] : ['dmg', 'crit2', 'pen', 'crit', 'area', 'hp', 'armor'];
       const pick = ups.slice().sort((a, b) => ((pref.indexOf(a.id) + 1 || 99) - a.tier) - ((pref.indexOf(b.id) + 1 || 99) - b.tier))[0];
       applyUpgrade(g.bonus, pick);
@@ -278,7 +278,7 @@ for (const diff of DIFFS) {
     line.push(`${CHARACTERS[char].name} ${Math.round(wins / RUNS * 100)}%`);
     if (VERBOSE && !detail) detail = runs;
   }
-  console.log(`\n【${DIFF[diff].name}】 通关率：${line.join('  ')}   出局分布(1-10关)：${deaths.join(' ')}`);
+  console.log(`\n【${DIFF[diff].name}】 通关率：${line.join('  ')}   出局分布(1-${LEVELS.length}关)：${deaths.join(' ')}`);
   if (detail) {
     console.log('关  到达  Boss小节(中/差20%)  能扛小节  清怪倍率  连击×(普/Boss)');
     for (let L = 1; L <= LEVELS.length; L++) {

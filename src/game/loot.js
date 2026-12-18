@@ -10,10 +10,10 @@ const pickW = (weights) => {
   return Object.keys(weights)[0];
 };
 
-// 前期小池子：每局开局抽 11 把武器（含初始武器和角色专长武器），前 4 关只出这些，
-// 这样第 3、4 关就有机会凑出三合一。第 5 关起放开全部武器。
+// 前期小池子：每局开局抽 11 把武器（含初始武器和角色专长武器），前 3 关只出这些，
+// 这样第 2、3 关就有机会凑出三合一。第 4 关起放开全部武器。
 let EARLY = null;
-export const EARLY_LEVELS = 4;
+export const EARLY_LEVELS = 3;
 export function setEarlyPool(charId, affinity = null, start = []) {
   const base = POOL.weapon.filter((id) => !(ITEMS[id].minTier > 0));
   const pick = new Set(start.filter((id) => ITEMS[id]?.kind === 'weapon'));

@@ -162,7 +162,7 @@ export class Shop {
     if (!this.maybeTalent()) this.offerUpgrade();
   }
 
-  // ---------- 角色天赋：第 2、5、8 关后三选一 ----------
+  // ---------- 角色天赋：第 1、3、5 关后三选一 ----------
   maybeTalent() {
     const g = this.game; const r = g.run;
     r.talentDone ||= new Set();

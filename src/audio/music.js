@@ -768,6 +768,15 @@ export class Music {
         this.synth(d, chord.notes[0], t, .27, .112);
         break;
       }
+      case 'hype': {
+        // 连击里程碑：沿当前和弦一路冲上去，等级越高越长、越厚
+        const lv = opt.tier || 0;
+        for (let i = 0; i < 4 + lv * 2; i++) this.bell(d, chord.notes[i % 4] + 12 * Math.min(2, 1 + Math.floor(i / 4)), t + i * .045, .6 + lv * .15, .075, 2);
+        this.bass(d, chord.bass, t, .25 + lv * .08, .13 + lv * .02);
+        this._noiseHit(d, t, 'highpass', 5200, .6, .05 + lv * .014, .16 + lv * .16);
+        if (lv >= 2) chord.notes.forEach((n) => this.synth(d, n, t + .04, .5 + lv * .12, .07));
+        break;
+      }
       case 'deny': this.bell(d, 50, t, 0.25, 0.08, 1.01); break;
       case 'click': this.marimba(d, 84, t, 0.06); break;
       case 'heal': this.bell(d, 84 + (opt.pitch || 0), t, 0.4, 0.03, 2); break;

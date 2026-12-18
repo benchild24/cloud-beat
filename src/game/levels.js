@@ -52,7 +52,8 @@ export const MINIBOSSES = {
   wormqueen: { name: '蠕虫女王', base: 'worm', hp: 220, size: 2.6, tint: [0.6, 1, 0.5], speed: 1.6, mods: [summon('worm', 2, 4), ring(8, 4.5, [8], 2)] },
 };
 
-// 大 Boss：三阶段（血量 66% / 33% 切换），第 10 关有第四阶段。hp 乘关卡倍率。
+// 大 Boss：三阶段（血量 66% / 33% 切换），最终关有第四阶段。hp 乘关卡倍率。
+// v0.7 起只有 6 关，loader / wormmother / ddos / colossus 暂时没有出场。
 export const BOSSES = {
   queen: { name: '无限弹窗女王', hp: 700, size: 4.2, tint: [1, 1, 1], speed: 1.2, keepAway: 6, phases: [
     [fan(7, 0.22, 6, [0]), fan(5, 0.3, 5, [8])],
@@ -108,7 +109,7 @@ export const BOSSES = {
 };
 
 // ---------------- 关卡 ----------------
-// hp / dmg：怪物血量、伤害倍率（第 8 关起陡增）。rate：每小节刷怪数（开头 → 第 44 小节）。
+// hp / dmg：怪物血量、伤害倍率（第 5 关起陡增）。rate：每小节刷怪数（开头 → 第 44 小节）。
 // pool：[类型, 权重, 从第几小节开始]。elites：精英出现的小节。surround：每几小节围一圈。
 export const LEVEL_BARS = 44; // 大 Boss 登场的小节
 export const MINI_BARS = [12, 28];
@@ -116,65 +117,53 @@ export const ENRAGE_BARS = 32; // 大 Boss 登场后多少小节还没打倒就�
 export const AREAS = {
   meadow: '清晨草原', town: '午后小镇', neon: '黄昏霓虹夜城', server: '午夜机房',
 };
+// v0.7：10 关压缩成 6 关，每关时长不变。背包、品阶、收入、经验都按 6 关走完一整套成长来给。
 export const LEVELS = [
-  { area: 'meadow', hp: 1.0, dmg: 1.0, armor: 0, rate: [1.3, 2.8], pool: [['slime', 8, 0], ['bat', 3, 10]], minis: ['bigslime', 'batking'], boss: 'queen' },
-  { area: 'meadow', hp: 1.4, dmg: 1.12, armor: 0, rate: [1.7, 3.5], pool: [['slime', 7, 0], ['bat', 3, 4], ['popup', 2, 12]], elites: [20], minis: ['batking', 'adboss'], boss: 'loader' },
-  { area: 'meadow', hp: 1.9, dmg: 1.25, armor: 0, rate: [2.4, 4.6], pool: [['slime', 6, 0], ['bat', 3, 0], ['popup', 2, 6], ['snail', 1, 14]], elites: [16, 34], minis: ['adboss', 'snailking'], boss: 'mothership' },
-  { area: 'town', hp: 2.5, dmg: 1.42, armor: 0, rate: [2.8, 5.2], pool: [['slime', 5, 0], ['ghost', 2, 0], ['popup', 2, 6], ['worm', 3, 10]], elites: [14, 30], surround: 10, minis: ['ghostlord', 'wormqueen'], boss: 'duke404' },
-  { area: 'town', hp: 3.2, dmg: 1.6, armor: 1, rate: [3.0, 5.6], pool: [['bat', 3, 0], ['worm', 4, 0], ['snail', 1, 6], ['trojan', 1, 12]], elites: [10, 24, 36], surround: 10, minis: ['wormqueen', 'bigtrojan'], boss: 'wormmother' },
-  { area: 'town', hp: 4.0, dmg: 1.82, armor: 2, rate: [3.4, 6.2], pool: [['slime', 4, 0], ['ghost', 2, 0], ['trojan', 1, 4], ['bot', 3, 8]], elites: [10, 22, 34], surround: 8, minis: ['bigtrojan', 'crawler'], boss: 'trojantrain' },
-  { area: 'neon', hp: 5.0, dmg: 2.05, armor: 3, rate: [3.8, 6.8], pool: [['bat', 4, 0], ['worm', 3, 0], ['bot', 3, 4], ['firewall', 1, 10], ['popup', 2, 6]], elites: [8, 18, 28, 38], surround: 8, minis: ['crawler', 'fwcore'], boss: 'ddos' },
-  // 第 8 关起难度陡增
-  { area: 'neon', hp: 6.0, dmg: 2.6, armor: 4, rate: [4.4, 7.6], pool: [['slime', 4, 0], ['bot', 3, 0], ['trojan', 1, 0], ['firewall', 1, 6], ['ghost', 2, 6], ['worm', 3, 0]], elites: [6, 14, 22, 30, 38], surround: 7, minis: ['fwcore', 'ghostlord'], boss: 'colossus' },
-  { area: 'neon', hp: 7.6, dmg: 3.2, armor: 6, rate: [5.0, 8.6], pool: [['bat', 4, 0], ['worm', 3, 0], ['bot', 3, 0], ['trojan', 2, 4], ['firewall', 1, 4], ['popup', 2, 0]], elites: [6, 12, 18, 26, 34, 40], surround: 6, minis: ['crawler', 'wormqueen'], boss: 'ransom' },
-  { area: 'server', hp: 9.2, dmg: 4.0, armor: 9, rate: [5.6, 9.6], pool: [['slime', 3, 0], ['bat', 3, 0], ['worm', 3, 0], ['bot', 3, 0], ['trojan', 2, 0], ['firewall', 2, 0], ['ghost', 2, 0], ['popup', 2, 0]], elites: [4, 10, 16, 22, 28, 34, 40], surround: 6, minis: ['fwcore', 'bigtrojan'], boss: 'llm', finalBoss: 1.3 },
+  { area: 'meadow', hp: 2.0, dmg: 1.0, armor: 0, rate: [1.5, 3.2], pool: [['slime', 8, 0], ['bat', 3, 6]], minis: ['bigslime', 'batking'], boss: 'queen' },
+  { area: 'meadow', hp: 4.0, dmg: 1.2, armor: 0, rate: [2.3, 4.6], pool: [['slime', 6, 0], ['bat', 3, 0], ['popup', 2, 6], ['snail', 1, 14]], elites: [16, 34], minis: ['adboss', 'snailking'], boss: 'mothership' },
+  { area: 'town', hp: 8.0, dmg: 1.45, armor: 0, rate: [2.9, 5.4], pool: [['slime', 5, 0], ['ghost', 2, 0], ['popup', 2, 6], ['worm', 3, 8]], elites: [12, 24, 36], surround: 10, minis: ['ghostlord', 'wormqueen'], boss: 'duke404' },
+  { area: 'town', hp: 13, dmg: 1.85, armor: 2, rate: [3.5, 6.4], pool: [['slime', 4, 0], ['ghost', 2, 0], ['trojan', 1, 4], ['bot', 3, 6]], elites: [10, 22, 34], surround: 8, minis: ['bigtrojan', 'crawler'], boss: 'trojantrain' },
+  // 第 5 关起难度陡增
+  { area: 'neon', hp: 18, dmg: 2.6, armor: 4, rate: [4.4, 7.8], pool: [['bat', 4, 0], ['worm', 3, 0], ['bot', 3, 0], ['trojan', 1, 4], ['firewall', 1, 6], ['popup', 2, 0]], elites: [6, 14, 22, 30, 38], surround: 7, minis: ['crawler', 'fwcore'], boss: 'ransom' },
+  { area: 'server', hp: 28, dmg: 3.6, armor: 8, rate: [5.4, 9.4], pool: [['slime', 3, 0], ['bat', 3, 0], ['worm', 3, 0], ['bot', 3, 0], ['trojan', 2, 0], ['firewall', 2, 0], ['ghost', 2, 0], ['popup', 2, 0]], elites: [4, 10, 16, 22, 28, 34, 40], surround: 6, minis: ['fwcore', 'bigtrojan'], boss: 'llm', finalBoss: 1.3 },
 ];
-export const LEVEL_NAMES = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+export const LEVEL_NAMES = ['一', '二', '三', '四', '五', '六'];
 
 // ---------------- 背包随关卡扩容 ----------------
-// 第 1–2 关 2×2，第 3–4 关 3×2，第 5 关起 3×3。龙娘早一档。
-// v0.5：背包变大、多格物品和经验升级让玩家整体变强，怪物血量按关整体放大（Boss、小 Boss 都跟着 lv.hp 走）
-export const HP_SCALE = [2.0, 2.5, 2.5, 2.6, 2.6, 2.6, 3.0, 3.45, 3.8, 4.4];
-LEVELS.forEach((lv, i) => { lv.hp = +(lv.hp * HP_SCALE[i]).toFixed(2); });
 export function bagSize(levelIdx, charId, bonusCols = 0) {
-  // 物品有 1–4 格，背包按关卡长大：3×2 → 3×3 → 4×3 → 4×4。龙娘提前两档
-  const stage = levelIdx + (charId === 'gpt' ? 2 : 0);
-  const [w, h] = stage >= 6 ? [4, 4] : stage >= 3 ? [4, 3] : stage >= 1 ? [3, 3] : [3, 2];
+  // 物品有 1–4 格，背包按关卡长大：3×2 → 3×3 → 4×3 → 4×3 → 4×4。龙娘提前一档
+  const stage = levelIdx + (charId === 'gpt' ? 1 : 0);
+  const [w, h] = stage >= 4 ? [4, 4] : stage >= 2 ? [4, 3] : stage >= 1 ? [3, 3] : [3, 2];
   return [w + bonusCols, h];
 }
-// 经验：普通怪 1、精英 4、小 Boss 15、Boss 30。升到下一级需要 90 + 6 × 当前等级，
-// 一整局大约升 22 级，前两关各 1–2 级，后面每关 2–3 级
-export const xpNeed = (lv) => 90 + 6 * lv;
+// 经验：普通怪 1、精英 4、小 Boss 15、Boss 30。升到下一级需要 60 + 5 × 当前等级
+export const xpNeed = (lv) => 60 + 5 * lv;
 export const STASH_SIZE = [6, 2];
 
 // ---------------- 经济 ----------------
-// 每关收入（不算利息）≈ 普通怪 12+8L+1.2L²，小 Boss 各 3+2L，大 Boss 8+6L（L 从 1 开始）
+// 每关收入（不算利息）≈ 普通怪 20+12L+5.5L²，小 Boss 各 5+4L，大 Boss 12+10L（L 从 1 开始）
 export const ECON = {
   startCoins: 15,
-  normalBudget: (L) => 12 + 8 * L + 1.2 * L * L,
-  miniCoins: (L) => 3 + 2 * L,
-  bossCoins: (L) => 8 + 6 * L,
-  priceInflation: (L) => 1 + 0.08 * L, // L = 已通过的关卡数
-  rerollBase: (L) => Math.round(2 + 1.2 * L),
-  rerollStep: (L) => 1 + Math.floor(L / 2),
+  normalBudget: (L) => 20 + 12 * L + 5.5 * L * L,
+  miniCoins: (L) => 5 + 4 * L,
+  bossCoins: (L) => 12 + 10 * L,
+  priceInflation: (L) => 1 + 0.14 * L, // L = 已通过的关卡数
+  rerollBase: (L) => Math.round(2 + 2 * L),
+  rerollStep: (L) => 1 + Math.floor(L * 0.8),
   sellRate: 0.4,
   offers: 5,
-  offersAt: (L) => (L <= 1 ? 3 : L === 2 ? 4 : 5), // L = 下一关序号。前两关选择少，第 3 关起铺开
+  offersAt: (L) => (L <= 1 ? 4 : 5), // L = 下一关序号（从 0 数）
   kindWeights: { weapon: 40, acc: 40, gem: 20 },
 };
 
 // 商店品阶概率（下一关是第几关就用第几行）：白 绿 蓝 橙
 export const TIER_ODDS = [
   [100, 0, 0, 0],
-  [85, 15, 0, 0],
-  [70, 27, 3, 0],
-  [58, 32, 9, 1],
-  [45, 36, 16, 3],
-  [35, 37, 22, 6],
-  [25, 37, 29, 9],
-  [18, 34, 35, 13],
-  [12, 30, 40, 18],
-  [8, 26, 42, 24],
+  [78, 20, 2, 0],
+  [56, 32, 11, 1],
+  [38, 36, 21, 5],
+  [23, 35, 31, 11],
+  [10, 28, 41, 21],
 ];
 // 幸运：每点把 4% 的概率从低品阶挪到高品阶
 export function tierOdds(levelIdx, luck = 0) {
@@ -194,5 +183,5 @@ export function rollTier(levelIdx, luck = 0, minTier = 0) {
   return Math.max(t, minTier);
 }
 
-// 角色天赋：在第 2、5、8 关结束后的商店里三选一
-export const TALENT_LEVELS = [1, 4, 7];
+// 角色天赋：在第 1、3、5 关结束后的商店里三选一
+export const TALENT_LEVELS = [0, 2, 4];

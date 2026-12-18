@@ -36,14 +36,14 @@ const AFFIX_IDS = Object.keys(BOSS_AFFIXES);
 export function rollBossAffixes(diff, mini, levelIdx) {
   const d = DIFF[diff] || DIFF.normal;
   let [lo, hi] = mini ? d.miniAffix : d.bossAffix;
-  if (levelIdx >= 7) hi += 1; // 第 8 关起多一个
-  if (levelIdx < 3) { lo = Math.max(0, lo - 1); hi = Math.max(0, hi - 1); } // 前三关少一个
+  if (levelIdx >= 4) hi += 1; // 第 5 关起多一个
+  if (levelIdx < 2) { lo = Math.max(0, lo - 1); hi = Math.max(0, hi - 1); } // 前两关少一个
   hi = Math.min(hi, 3);
   const n = lo + Math.floor(Math.random() * (hi - lo + 1));
   const pool = AFFIX_IDS.slice();
-  // 高级 / 噩梦：第 8 关起的大 Boss 必带重甲或防火墙之一，逼玩家准备处理护甲的手段
+  // 高级 / 噩梦：第 5 关起的大 Boss 必带重甲或防火墙之一，逼玩家准备处理护甲的手段
   const out = [];
-  if (!mini && levelIdx >= 7 && n > 0 && (diff === 'hard' || diff === 'nightmare')) out.push(Math.random() < 0.6 ? 'armored' : 'shield');
+  if (!mini && levelIdx >= 4 && n > 0 && (diff === 'hard' || diff === 'nightmare')) out.push(Math.random() < 0.6 ? 'armored' : 'shield');
   while (out.length < n && pool.length) {
     const id = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
     if (!out.includes(id)) out.push(id);

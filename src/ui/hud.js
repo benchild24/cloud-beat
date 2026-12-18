@@ -5,6 +5,7 @@ import { combatFusion } from '../render/fusion.js';
 import { COMBO_TIERS, comboMult } from '../game/rhythm.js';
 import { xpNeed, LEVEL_BARS } from '../game/levels.js';
 import './combat.css';
+import { Hype } from './hype.js';
 import { ITEMS } from '../game/data.js';
 import { portrait } from '../render/portraits.js';
 import { icon, affixBadge } from './art.js';
@@ -64,6 +65,7 @@ export class Hud {
       resPips: $('.tier-gems', root), resMult: $('.power b', root), next: $('.tier-next', root),
       banner: $('.banner', root), bTitle: $('.banner-title', root), bSub: $('.banner-sub', root), toast: $('.toast', root), floats: $('.floats', root),
     };
+    this.hype = new Hype(root);
     this.shot = new Storyboard($('.storyboard',root));
     this.dial = new BeatDial($('.beat-dial',root), $('.beat-strip',root));
     this.el.swapWait = $('.swap-wait',root);
@@ -134,6 +136,7 @@ export class Hud {
     this.set('skn', this.el.skillName, game.char.skillName+(left?' · '+left+'拍':''), (e, v) => { e.textContent = v; });
     this.hits.length = 0;
     this.combo(r, st, game.state);
+    this.hype.tick(game.state === 'combat' ? r.streak : 0, beatFloat);
     const boss = game.boss || game.bosses[0];
     if (boss) this.bossStatus(boss);
     const title = game.level ? game.levelTitle() + (game.levelBar >= 0 && game.levelBar < LEVEL_BARS ? `  ·  ${Math.max(0, LEVEL_BARS - game.levelBar)} 小节后 Boss` : '') : '';

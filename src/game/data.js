@@ -33,7 +33,7 @@ export const CHARACTERS = {
   },
 };
 
-// 角色天赋：第 2、5、8 关结束后三选一，只影响这个角色
+// 角色天赋：第 1、3、5 关结束后三选一，只影响这个角色
 export const TALENTS = {
   whale: [
     { id: 'w_compound', name: '复利', desc: '利息上限 8 → 16，每 8 碎片就给 1 利息（原来 10）。' },

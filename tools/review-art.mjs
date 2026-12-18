@@ -197,7 +197,7 @@ async function stress(){
     const {newItem,Grid}=await import('/src/game/backpack.js');
     const {EVOLUTIONS}=await import('/src/game/items.js');
     const gl=w.renderer.getContext(),gpu=gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL);
-    g.run.levelIdx=9;g.bag=new Grid(4,4);
+    g.run.levelIdx=5;g.bag=new Grid(4,4);
     for(const {into} of EVOLUTIONS)g.bag.autoPlace(newItem(into,3));
     g.recompute();w.setArea('server');g.levelBar=44;
     const boss=g.spawnBoss('llm',false);boss.enraged=true;boss.hp=boss.maxHp=1000000;
