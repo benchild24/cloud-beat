@@ -13,7 +13,7 @@ export const onBilibili = () => /(^|\.)bilibili\.com$/.test(location.hostname);
 let following = null; // null = 还没查到
 
 let waiting = null;
-function waitSdk(ms = 5000) {
+export function waitSdk(ms = 5000) {
   if (sdk) return Promise.resolve(sdk);
   return waiting ||= new Promise((resolve) => {
     const t0 = performance.now();

@@ -2,6 +2,7 @@ import './style.css';
 import { checkFollow, FREE_CHARS } from './platform/bili.js';
 import { followDialog } from './ui/follow.js';
 import { setupTouch } from './ui/touch.js';
+import { howTo } from './ui/howto.js';
 import './ui/art.css';
 import './ui/polish.css';
 import { World } from './render/world.js';
@@ -20,6 +21,7 @@ import { Screens } from './ui/screens.js';
 import { pickDifficulty } from './ui/difficulty.js';
 
 const save = new Save();
+const saveReady = save.init(); // B站 Toy 里换成当前账号的云存档
 const world = new World(document.getElementById('stage'));
 await loadCreatures();
 const enemyAtlas = makeEnemyAtlas();
@@ -48,6 +50,7 @@ hud.connect(game);
 music.observe(game);
 const shop = new Shop(document.getElementById('shop'), { game, music, onNext: () => nextWave() });
 const screens = new Screens(document.getElementById('screens'), { save, music, enemyAtlas });
+await saveReady;
 music.setVolumes(save.data.settings.music, save.data.settings.sfx);
 
 let mode = 'title'; // title | play | shop | pause | result
@@ -123,7 +126,13 @@ function setPaused(p) {
   if (p) { music.ctx.suspend(); screens.pause(); } else { music.ctx.resume(); screens.hide(); }
 }
 
-screens.on('start', async () => { await music.resume(); screens.charSelect(); });
+screens.on('start', async () => {
+  await music.resume();
+  // 第一次玩先看一眼操作说明
+  if (!save.data.howtoSeen) { await howTo(); save.data.howtoSeen = true; save.flush(); }
+  screens.charSelect();
+});
+screens.on('howto', () => howTo());
 screens.on('pick', async (id) => {
   // B站 Toy：除鲸鱼娘外，关注作者才能玩
   if (!FREE_CHARS.has(id) && !(await checkFollow()).following) {

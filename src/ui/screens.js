@@ -50,11 +50,13 @@ export class Screens {
           <button class="btn primary big" data-a="start">开始冒险</button>
           <button class="btn" data-a="bestiary">${icon("book")}怪物图鉴</button>
           <button class="btn" data-a="growth">成长 <span class="seed">${icon('seed')}${s.seeds}</span></button>
+          <button class="btn" data-a="howto">玩法</button>
         </div>
       </div>`, 'title');
     el.querySelector('[data-a=start]').onclick = () => this.emit('start');
     el.querySelector('[data-a=bestiary]').onclick = () => this.emit('bestiary');
     el.querySelector('[data-a=growth]').onclick = () => this.emit('growth');
+    el.querySelector('[data-a=howto]').onclick = () => this.emit('howto');
   }
 
   charSelect() { this.stage = gallery(this); }
