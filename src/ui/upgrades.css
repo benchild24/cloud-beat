@@ -1,0 +1,73 @@
+/* 用材质、星数和文字共同区分品阶。小屏改成横向票券。 */
+.upgrade-box .t0,.upgrades .t0 { --rim:#c3b69e; --wash:#eee6d4; --shade:#705841; }
+.upgrade-box .t1,.upgrades .t1 { --rim:#62bb89; --wash:#d0f2d6; --shade:#23684c; }
+.upgrade-box .t2,.upgrades .t2 { --rim:#5a9be2; --wash:#cedfff; --shade:#255498; }
+.upgrade-box .t3,.upgrades .t3 { --rim:#ee9637; --wash:#ffda91; --shade:#904417; }
+.talent-box.upgrade-box {
+  width: min(94vw, 795px); padding: 28px;
+  background: linear-gradient(155deg, #fffefa, #fff5de 65%, #ffe5b9);
+  box-shadow: 0 6px #b78352, 0 14px 49px #2d1e4452;
+}
+.upgrade-box h2 { font-size: clamp(20px,3.1vw,29px); letter-spacing: .12em; }
+.upgrade-box .sub { font-size: 14px; opacity: 1; color: var(--ink-soft); margin: 8px 0 21px; }
+.upgrade-box .talent-cards { gap: 16px; }
+.upgrade-box .upgrade-card {
+  min-width: 0; align-items: center; padding: 28px 12px 16px; gap: 9px; overflow: hidden;
+  background: linear-gradient(148deg,#fffdf7ad,transparent 52%), linear-gradient(var(--wash),#fffef6 73%);
+  text-align: center; border: 2px solid var(--rim); border-radius: 22px;
+  box-shadow: inset 0 0 0 3px #fffefa91, 0 3px var(--rim);
+}
+.upgrade-box .upgrade-card.t3 {
+  box-shadow: inset 0 0 0 3px #fff9cf, 0 3px var(--rim), 0 4px 18px #ffad487a;
+}
+.upgrade-box .upgrade-card::before {
+  inset: 0; height: auto; width: auto; background: none; border: 0; transform: none; border-radius: 0;
+}
+.upgrade-box .upgrade-card:is(.t2,.t3)::before {
+  background: linear-gradient(115deg, transparent 30%, #fffffff5 45%, transparent 49%, #fff8 56%, transparent 62%);
+  animation: foil 4.2s ease-in-out infinite;
+}
+.upgrade-box .upgrade-card:hover,.upgrade-box .upgrade-card:focus-visible {
+  transform: translateY(-6px); box-shadow: inset 0 0 0 3px #fff,0 5px var(--rim),0 14px 22px #71482544;
+}
+.upgrade-box .tier-chip {
+  top: 10px; right: 10px; padding: 3px 10px; font-weight: bold;
+  background: #fff9e9; border: 1px solid var(--rim); color: var(--shade); z-index: 1;
+}
+.upgrade-card .upgrade-art {
+  display: grid; place-items: center; width: 100px; height: 100px; position: relative;
+  border: 1px dashed var(--rim); border-radius: 50%; background: radial-gradient(white 18%, #fff7 60%, transparent 61%);
+}
+.upgrade-art .paint-icon { width: 86%; height: 86%; margin: 0; filter: drop-shadow(0 4px 3px #65313342); transition: transform .24s; }
+.upgrade-card:is(.t2,.t3) .upgrade-art::before,.upgrade-card.t3 .upgrade-art::after {
+  content: '✦'; position: absolute; left: -9%; top: 10%; color: var(--rim); font-size: 26px;
+  text-shadow: 0 0 4px white, 0 0 9px white;
+}
+.upgrade-card.t3 .upgrade-art::after { left: auto; top: auto; bottom: 4%; right: -9%; font-size: 32px; }
+.upgrade-box .upgrade-card b { color: var(--shade); font-size: 19px; }
+.upgrade-box .upgrade-value { font-size: 14px; line-height: 1.65; text-wrap: balance; }
+.rank-stars { margin-top: auto; letter-spacing: .15em; font-size: 14px; color: var(--rim); font-style: normal; }
+.stat-list .talents.upgrades > span {
+  padding: 3px 9px 3px 5px; background: var(--wash); border: 1px solid var(--rim); color: var(--shade);
+  display: inline-flex; align-items: center; gap: 3px; font-weight: bold; border-radius: 12px;
+}
+.stat-list .upgrades .paint-icon { width: 20px; height: 20px; margin: 0; border-radius: 0; }
+@keyframes foil { 0%,35% { transform: translateX(-110%); } 73%,100% { transform: translateX(110%); } }
+@media (max-width:680px) {
+  .talent-box.upgrade-box { padding: 18px 14px 22px; }
+  .upgrade-box .talent-cards { flex-direction: column; gap: 11px; }
+  .upgrade-box .upgrade-card {
+    flex: auto; display: grid; grid-template-columns: auto 1fr auto; text-align: left;
+    padding: 11px 12px; gap: 5px 12px;
+  }
+  .upgrade-card .upgrade-art { grid-row: 1/3; width: 59px; height: 59px; }
+  .upgrade-card .upgrade-art .paint-icon { grid-row: auto; }
+  .upgrade-box .tier-chip { grid-area: 1/3; position: static; font-size: 11px; text-align: center; }
+  .upgrade-box .upgrade-card b { grid-area: 1/2; font-size: 15px; }
+  .upgrade-box .upgrade-value { grid-area: 2/2/3/4; font-size: 12px; }
+  .upgrade-box .sub { font-size: 12px; margin-bottom: 12px; }
+  .rank-stars { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .upgrade-box .upgrade-card:is(.t2,.t3)::before { animation: none; }
+}

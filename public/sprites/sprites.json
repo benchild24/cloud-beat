@@ -1,0 +1,134 @@
+{
+ "whale": {
+  "frameW": 165,
+  "frameH": 180,
+  "cols": 16,
+  "rows": 5,
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 16,
+    "fps": 8
+   },
+   "walk": {
+    "row": 1,
+    "frames": 16,
+    "fps": 14
+   },
+   "hurt": {
+    "row": 2,
+    "frames": 15,
+    "fps": 12
+   },
+   "happy": {
+    "row": 3,
+    "frames": 15,
+    "fps": 12
+   },
+   "skill": {
+    "row": 4,
+    "frames": 15,
+    "fps": 12
+   }
+  }
+ },
+ "claude": {
+  "frameW": 239,
+  "frameH": 180,
+  "cols": 16,
+  "rows": 5,
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 15,
+    "fps": 6
+   },
+   "walk": {
+    "row": 1,
+    "frames": 15,
+    "fps": 6
+   },
+   "hurt": {
+    "row": 2,
+    "frames": 16,
+    "fps": 11
+   },
+   "happy": {
+    "row": 3,
+    "frames": 15,
+    "fps": 6
+   },
+   "skill": {
+    "row": 4,
+    "frames": 15,
+    "fps": 6
+   }
+  }
+ },
+ "gpt": {
+  "frameW": 198,
+  "frameH": 180,
+  "cols": 16,
+  "rows": 5,
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 15,
+    "fps": 6
+   },
+   "walk": {
+    "row": 1,
+    "frames": 15,
+    "fps": 6
+   },
+   "hurt": {
+    "row": 2,
+    "frames": 16,
+    "fps": 11
+   },
+   "happy": {
+    "row": 3,
+    "frames": 15,
+    "fps": 6
+   },
+   "skill": {
+    "row": 4,
+    "frames": 15,
+    "fps": 6
+   }
+  }
+ },
+ "gemini": {
+  "frameW": 180,
+  "frameH": 180,
+  "cols": 8,
+  "rows": 5,
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 8,
+    "fps": 4
+   },
+   "walk": {
+    "row": 1,
+    "frames": 4,
+    "fps": 9
+   },
+   "hurt": {
+    "row": 2,
+    "frames": 1,
+    "fps": 6
+   },
+   "happy": {
+    "row": 3,
+    "frames": 1,
+    "fps": 6
+   },
+   "skill": {
+    "row": 4,
+    "frames": 3,
+    "fps": 7
+   }
+  }
+ }
+}

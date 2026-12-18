@@ -1,0 +1,27 @@
+/* 手机 / 平板触屏操作 */
+.touch-layer { position:fixed; inset:0; z-index:40; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
+.touch-layer[hidden] { display:none; }
+.touch-pad {
+  position:absolute; left:max(16px, env(safe-area-inset-left)); bottom:max(16px, env(safe-area-inset-bottom));
+  width:clamp(118px, 17vmin, 168px); aspect-ratio:1; border-radius:50%; touch-action:none;
+  background:radial-gradient(circle, #fff8de55 0 34%, #173b4955 35% 100%);
+  border:3px solid #fff8dea8; box-shadow:0 4px 14px #0f2c4644, inset 0 0 0 6px #ffffff22;
+}
+.touch-pad i { position:absolute; width:0; height:0; border:11px solid transparent; opacity:.9; }
+.touch-pad .u { left:50%; top:7%; translate:-50% 0; border-bottom:14px solid #fff8de; border-top:0; }
+.touch-pad .d { left:50%; bottom:7%; translate:-50% 0; border-top:14px solid #fff8de; border-bottom:0; }
+.touch-pad .l { top:50%; left:7%; translate:0 -50%; border-right:14px solid #fff8de; border-left:0; }
+.touch-pad .r { top:50%; right:7%; translate:0 -50%; border-left:14px solid #fff8de; border-right:0; }
+.touch-pad b {
+  position:absolute; left:50%; top:50%; width:38%; height:38%; margin:-19% 0 0 -19%; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fffef4, #ffd98a 60%, #f39637); box-shadow:0 3px 8px #0f2c4655;
+  pointer-events:none; transition:transform .06s;
+}
+.touch-pause {
+  position:absolute; right:max(12px, env(safe-area-inset-right)); top:clamp(64px, 11vh, 96px);
+  width:42px; height:42px; border-radius:50%; border:2px solid #fff8dec0; background:#173b49b0;
+  color:#fff8de; font:700 16px/1 sans-serif; touch-action:none;
+}
+/* 技能图标挪到方向盘右边，点它放技能；键盘提示在触屏上没用 */
+body.touch .hud-bottom { left:calc(clamp(118px, 17vmin, 168px) + 34px); }
+body.touch .hud-bottom .help, body.touch .skill-key { display:none; }
